@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日历记事本</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- 登录 / 注册 -->
+<div id="auth" class="auth-wrap" style="display:none">
+  <div class="auth-card">
+    <h2 id="auth-title">登录</h2>
+    <input id="auth-username" placeholder="用户名" autocomplete="username">
+    <input id="auth-password" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password">
+    <div id="auth-error" class="error"></div>
+    <button id="auth-submit">登录</button>
+    <div class="auth-switch">
+      <a id="auth-toggle" href="#">还没账号？立即注册</a>
+    </div>
+  </div>
+</div>
+
+<!-- 主应用 -->
+<div id="app" style="display:none">
+  <header>
+    <h1>日历记事本</h1>
+    <div class="user-info">
+      <span id="user-name"></span>
+      <button id="logout-btn">退出</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 左：日历 -->
+    <section class="cal-section">
+      <div class="cal-header">
+        <button id="prev-month">◀</button>
+        <h2 id="month-label"></h2>
+        <button id="today-btn">今天</button>
+        <button id="next-month">▶</button>
+      </div>
+      <div class="weeks">
+        <div>周日</div><div>周一</div><div>周二</div><div>周三</div>
+        <div>周四</div><div>周五</div><div>周六</div>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+    </section>
+
+    <!-- 右：当日事项 -->
+    <section class="todo-section">
+      <div class="todo-header">
+        <h3 id="date-label"></h3>
+        <button id="new-todo">＋ 新建事项</button>
+      </div>
+      <div id="todo-list" class="todo-list"></div>
+    </section>
+  </main>
+</div>
+
+<!-- 事项编辑 / 详情弹窗 -->
+<div id="modal" class="modal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-title">新建事项</h3>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
